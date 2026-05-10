@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Janani S | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#eef1f5;
+      color:#1f2937;
+      overflow-x:hidden;
+    }
+
+    /* Animated Background */
+    body::before{
+      content:"";
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(59,130,246,0.15);
+      border-radius:50%;
+      top:-150px;
+      left:-100px;
+      filter:blur(80px);
+      animation:move1 8s infinite alternate;
+      z-index:-1;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:rgba(96,165,250,0.18);
+      border-radius:50%;
+      bottom:-120px;
+      right:-100px;
+      filter:blur(80px);
+      animation:move2 10s infinite alternate;
+      z-index:-1;
+    }
+
+    @keyframes move1{
+      from{
+        transform:translateY(0px);
+      }
+      to{
+        transform:translateY(80px);
+      }
+    }
+
+    @keyframes move2{
+      from{
+        transform:translateX(0px);
+      }
+      to{
+        transform:translateX(-80px);
+      }
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .hero{
+      width:100%;
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:4rem;
+      color:#111827;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text h2{
+      color:#3b82f6;
+      margin:15px 0;
+      font-size:1.8rem;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero-text p{
+      line-height:1.8;
+      margin-bottom:25px;
+      color:#4b5563;
+      animation:fadeUp 1.4s ease;
+    }
+
+    .btns{
+      display:flex;
+      gap:20px;
+      animation:fadeUp 1.6s ease;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:12px;
+      background:#3b82f6;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      text-decoration:none;
+      box-shadow:0 10px 20px rgba(59,130,246,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#2563eb;
+    }
+
+    .glass-card{
+      background:rgba(255,255,255,0.4);
+      border:1px solid rgba(255,255,255,0.3);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      padding:40px;
+      box-shadow:0 8px 32px rgba(31,38,135,0.15);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      font-size:2.5rem;
+      color:#111827;
+      margin-bottom:40px;
+      text-align:center;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:"";
+      width:100px;
+      height:4px;
+      background:#3b82f6;
+      position:absolute;
+      bottom:-10px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:10px;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+      background:#3b82f6;
+      color:white;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      transition:0.3s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 30px rgba(59,130,246,0.2);
+    }
+
+    .project-card h3{
+      color:#2563eb;
+      margin-bottom:15px;
+    }
+
+    .project-card a{
+      text-decoration:none;
+      color:#3b82f6;
+      font-weight:600;
+    }
+
+    .education-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      margin-bottom:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      background:#dbeafe;
+      margin-top:50px;
+    }
+
+    .socials{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .socials a{
+      text-decoration:none;
+      color:#2563eb;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:scale(1.1);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <header>
+    <div class="hero">
+
+      <div class="hero-text">
+        <h1>Janani S</h1>
+        <h2>Developer</h2>
+
+        <p>
+          I am a third year engineering student with experience in 
+          Java Programming, HTML, and CSS. Passionate about improving 
+          technical skills and creating modern web interfaces.
+        </p>
+
+        <div class="btns">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="mailto:jananishanmuganathan2005@gmail.com" class="btn">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h2 style="margin-bottom:20px; color:#2563eb;">Quick Info</h2>
+
+        <p><strong>📞 Phone:</strong> 88079 87726</p>
+        <br>
+
+        <p><strong>📧 Email:</strong><br>
+        jananishanmuganathan2005@gmail.com</p>
+        <br>
+
+        <p><strong>📍 Location:</strong><br>
+        Karambayam, Pattukottai, Thanjavur</p>
+        <br>
+
+        <p><strong>🌐 Languages:</strong><br>
+        Tamil, English</p>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills">
+
+      <div class="skill-card">
+        <h3>Java Programming</h3>
+      </div>
+
+      <div class="skill-card">
+        <h3>HTML & CSS</h3>
+      </div>
+
+      <div class="skill-card">
+        <h3>Problem Solving</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <h3>MJ-Parlour</h3>
+
+        <p>
+          A login interface created using HTML and CSS 
+          with modern UI design.
+        </p>
+
+        <br>
+
+        <a href="https://mj-parlour.vercel.app/" target="_blank">
+          Visit Project →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <h3>Spicy Buggy</h3>
+
+        <p>
+          Responsive login interface project developed 
+          using HTML and CSS.
+        </p>
+
+        <br>
+
+        <a href="https://spicy-buggy-ten.vercel.app/" target="_blank">
+          Visit Project →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-card">
+      <h3>Bachelor of Technology</h3>
+      <p>
+        Dhanalakshmi Srinivasan Engineering College, Perambalur
+      </p>
+      <br>
+      <strong>2023 - 2027</strong>
+    </div>
+
+    <div class="education-card">
+      <h3>Secondary School</h3>
+      <p>
+        Brindhavan Higher Secondary School, Pattukottai
+      </p>
+      <br>
+      <strong>2022 - 2023</strong>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section">
+    <h2 class="section-title">Certificates</h2>
+
+    <div class="skills">
+
+      <div class="skill-card">
+        <h3>Introduction to Internet of Things</h3>
+        <p>NPTEL - 70%</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Realtime OS</h3>
+        <p>NPTEL - 64%</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h2>Connect With Me</h2>
+
+    <div class="socials">
+
+      <a href="https://github.com/jananishanmuganathan" target="_blank">
+        GitHub
+      </a>
+
+      <a href="https://www.linkedin.com/" target="_blank">
+        LinkedIn
+      </a>
+
+    </div>
+
+    <p style="margin-top:20px;">
+      © 2026 Janani S | Portfolio Website
+    </p>
+
+  </footer>
+
+  <!-- JS ANIMATION -->
+  <script>
+
+    // Reveal animation
+    const cards = document.querySelectorAll(
+      '.skill-card, .project-card, .education-card'
+    );
+
+    window.addEventListener('scroll', () => {
+
+      cards.forEach(card => {
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0px)";
+        }
+
+      });
+
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(40px)";
+      card.style.transition = "0.8s ease";
+    });
+
+  </script>
+
+</body>
+</html
